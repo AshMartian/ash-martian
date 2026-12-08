@@ -47,3 +47,16 @@ export interface JournalProject extends ProjectSummary {
 export function statusLabel(status: ProjectStatus): string {
   return status === 'completed' ? 'Completed' : 'Work in progress';
 }
+
+const PROJECT_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function lookupProject(
+  projects: Record<string, JournalProject>,
+  slug: string
+): JournalProject | undefined {
+  if (!PROJECT_SLUG.test(slug)) return undefined;
+  if (!Object.prototype.hasOwnProperty.call(projects, slug)) return undefined;
+  const project = projects[slug];
+  if (project.slug !== slug || !Array.isArray(project.tags)) return undefined;
+  return project;
+}

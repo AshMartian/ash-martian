@@ -4,7 +4,7 @@ import { StatusBadge } from '~/components/BuildJournal';
 import { Header } from '~/components/Header';
 import { Markdown } from '~/components/Markdown';
 import { journalProjects } from '~/generated/journal';
-import type { JournalProject } from '~/lib/journal-types';
+import { lookupProject, type JournalProject } from '~/lib/journal-types';
 
 const sections = [
   ['story', 'Build story'],
@@ -16,7 +16,7 @@ const sections = [
 ] as const;
 
 export function ProjectPage({ slug }: { slug: string }) {
-  const project = journalProjects[slug];
+  const project = lookupProject(journalProjects, slug);
   useEffect(() => {
     const previous = document.title;
     document.title = project ? `${project.title} · Ash Martian` : 'Project not found · Ash Martian';

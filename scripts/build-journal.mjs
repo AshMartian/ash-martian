@@ -356,6 +356,7 @@ export function writeJournal(options = {}) {
   );
 
   const publicProjects = path.join(outDir, 'projects');
+  fs.rmSync(publicProjects, { recursive: true, force: true });
   fs.mkdirSync(publicProjects, { recursive: true });
   for (const project of Object.values(built.projects)) {
     writeText(

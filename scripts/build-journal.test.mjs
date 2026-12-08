@@ -62,3 +62,23 @@ test('writer emits the index, detail json, and agent markdown', () => {
   );
   assert.match(fs.readFileSync(tsOut, 'utf8'), /export const projectsIndex/);
 });
+
+test('writer removes projects and journal files that are no longer in the source', () => {
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'journal-'));
+  const tsOut = path.join(outDir, 'journal.ts');
+  const staleProject = path.join(outDir, 'projects', 'removed-build.json');
+  const staleEntry = path.join(
+    outDir,
+    'projects',
+    'example-wip-build',
+    'journal',
+    '1999-01-01_example-wip-build_example-topic_v99.md'
+  );
+  fs.mkdirSync(path.dirname(staleEntry), { recursive: true });
+  fs.writeFileSync(staleProject, '{}\n');
+  fs.writeFileSync(staleEntry, 'stale\n');
+  writeJournal({ outDir, tsOut, projectsDir });
+  assert.equal(fs.existsSync(staleProject), false);
+  assert.equal(fs.existsSync(staleEntry), false);
+  assert.equal(fs.existsSync(path.join(outDir, 'projects', 'example-wip-build', 'agent.md')), true);
+});

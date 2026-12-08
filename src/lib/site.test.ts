@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { lookupProject, type JournalProject } from './journal-types.ts';
 import { parseMarkdown, safeHref } from './markdown.ts';
 import { parseRoute } from './routes.ts';
 
@@ -42,4 +43,24 @@ test('markdown keeps tables, lists, and safe links', () => {
   }
   assert.equal(safeHref('javascript:alert(1)'), null);
   assert.equal(safeHref('https://ashmartian.com'), 'https://ashmartian.com');
+});
+
+test('lines that start with a hash still finish parsing', () => {
+  const blocks = parseMarkdown(['#### Deep heading', '#nospace', 'after'].join('\n'));
+  assert.deepEqual(
+    blocks.map((block) => block.type),
+    ['heading', 'paragraph', 'paragraph']
+  );
+  assert.equal(blocks[1].type === 'paragraph' && blocks[1].text, '#nospace');
+  assert.equal(blocks[2].type === 'paragraph' && blocks[2].text, 'after');
+});
+
+test('project lookup ignores inherited object names', () => {
+  const projects = {
+    'example-wip-build': { slug: 'example-wip-build', tags: ['example'] },
+  } as unknown as Record<string, JournalProject>;
+  assert.equal(lookupProject(projects, 'example-wip-build')?.slug, 'example-wip-build');
+  assert.equal(lookupProject(projects, 'constructor'), undefined);
+  assert.equal(lookupProject(projects, '__proto__'), undefined);
+  assert.equal(lookupProject(projects, 'toString'), undefined);
 });

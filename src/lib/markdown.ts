@@ -50,9 +50,17 @@ export function parseMarkdown(source: string): MarkdownBlock[] {
       continue;
     }
 
-    const heading = /^(#{1,3})\s+(.*)$/.exec(line);
-    if (heading) {
-      blocks.push({ type: 'heading', level: headingLevel(heading[1]), text: heading[2].trim() });
+    if (line.startsWith('#')) {
+      const heading = /^(#{1,6})\s+(\S.*)$/.exec(line);
+      if (heading) {
+        blocks.push({
+          type: 'heading',
+          level: headingLevel(heading[1]),
+          text: heading[2].trim(),
+        });
+      } else {
+        blocks.push({ type: 'paragraph', text: line.trim() });
+      }
       index += 1;
       continue;
     }
@@ -90,6 +98,11 @@ export function parseMarkdown(source: string): MarkdownBlock[] {
     ) {
       paragraph.push(lines[index].trim());
       index += 1;
+    }
+    if (paragraph.length === 0) {
+      blocks.push({ type: 'paragraph', text: line.trim() });
+      index += 1;
+      continue;
     }
     blocks.push({ type: 'paragraph', text: paragraph.join(' ') });
   }
