@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ashmartian.com/projects.schema.json",
+  "title": "Ash Martian projects index",
+  "description": "Read-only index generated from content/journal/projects. Do not edit public/projects.json by hand.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "generatedFrom", "projects"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "generatedFrom": { "type": "string" },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/project" }
+    }
+  },
+  "$defs": {
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "title",
+        "status",
+        "summary",
+        "tags",
+        "hero",
+        "license",
+        "firmware",
+        "example",
+        "updated",
+        "url"
+      ],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["completed", "wip"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "hero": { "type": ["string", "null"] },
+        "license": { "type": "string" },
+        "firmware": { "type": ["string", "null"] },
+        "example": { "type": "boolean" },
+        "updated": { "type": "string", "format": "date" },
+        "url": { "type": "string", "pattern": "^/projects/[a-z0-9]+(?:-[a-z0-9]+)*$" }
+      }
+    }
+  }
+}

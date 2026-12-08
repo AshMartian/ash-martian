@@ -1,198 +1,51 @@
-# AshMartian.com Portfolio
+# Ash Martian
 
-A modern, interactive portfolio website built with React, Three.js, and TypeScript. Features a 3D Mars visualization, dynamic work history timeline, and responsive design.
+Personal site for [ashmartian.com](https://ashmartian.com). The existing Vite, React, TypeScript, and Tailwind portfolio stays in place. Build-journal project pages and the Pulumi program that will host them are scaffolded beside it.
 
-## 🚀 Features
+The plan copied from the Drive build journal is in [`docs/plan/`](docs/plan/README.md). Real builds stay in Drive until Ash approves them. The two projects in this repo are example data.
 
-- Interactive 3D Mars visualization with custom shaders
-- Parallax scrolling effects
-- Responsive timeline for work history
-- Project showcase with hover effects
-- Social media integration
-- Mobile-friendly design
-
-## 🛠️ Technologies
-
-- React 18
-- TypeScript
-- Three.js / React Three Fiber
-- Tailwind CSS
-- Vite
-
-## 📦 Installation
+## Site
 
 ```bash
-# Clone the repository
-git clone https://github.com/AshMartian/ashmartian.com.git
-
-# Install dependencies
-npm install
-
-# Start development server
+npm ci
 npm run dev
 ```
 
-## 🏗️ Project Structure
+- `/` is the existing portfolio, plus a build-journal section
+- `/projects` lists journal projects
+- `/projects/example-completed-build` is the completed example
+- `/projects/example-wip-build` is the work-in-progress example
 
-```
-src/
-├── components/         # React components
-│   ├── Mars.tsx       # 3D Mars visualization
-│   ├── WorkHistory.tsx # Interactive timeline
-│   ├── Projects.tsx   # Project showcase
-│   └── ...
-├── hooks/             # Custom React hooks
-├── pages/             # Page components
-└── assets/            # Static assets
-```
-
-## 🎨 Key Components
-
-### Mars Visualization
-
-Custom Three.js implementation with:
-
-- Displacement mapping
-- Normal mapping
-- Atmospheric effects
-- Interactive mouse controls
-
-### Work History Timeline
-
-Dynamic timeline featuring:
-
-- Scroll-based animations
-- Company logos
-- Responsive layout
-- Interactive elements
-
-### Project Showcase
-
-Grid layout of projects with:
-
-- Hover effects
-- Image previews
-- External links
-
-## 📱 Responsive Design
-
-The site is fully responsive and optimized for:
-
-- Desktop (1200px+)
-- Tablet (768px - 1199px)
-- Mobile (320px - 767px)
-
-## 🚀 Deployment
+`npm run journal` reads `content/journal/projects/` and writes `public/projects.json`, the detail JSON, the agent-ready markdown, and `src/generated/journal.ts`. `npm run dev` and `npm run build` run it first. The index schema is documented in [`docs/projects-index.md`](docs/projects-index.md).
 
 ```bash
-# Build for production
+npm test
+npm run lint
 npm run build
-
-# Preview production build
 npm run preview
 ```
 
-## 📄 License
+Start a new project page by copying `content/journal/project-template/` to `content/journal/projects/<slug>/`. Print-file binaries do not go in git.
 
-MIT License - Feel free to use this code as inspiration for your own portfolio!
+## Infrastructure
 
-## 👩‍🚀 Author
-
-Ash Martian - [GitHub](https://github.com/AshMartian)
-
-A modern, interactive portfolio website built with React, Three.js, and TypeScript. Features a 3D Mar
-globe background with dynamic lighting, responsive timeline, and various interactive components.
-
-## 🌟 Features
-
-- Interactive 3D Mars globe with custom shaders and atmospheric effects
-- Parallax scrolling effects with stars
-- Responsive work history timeline with scroll animations
-- Project showcase with hover effects
-- Social media integration
-- Mobile-friendly design
-
-## 🚀 Technologies
-
-- React 18
-- TypeScript
-- Three.js / React Three Fiber
-- Tailwind CSS
-- Vite
-
-## 🛠 Installation
-
-1.  Clone the repository:
+Pulumi lives in [`infra/`](infra/README.md). Typecheck it with:
 
 ```bash
-git clone https://github.com/AshMartian/ashmartian.com.git
+npm run infra:typecheck
 ```
 
-2.  Install dependencies:
+GitHub Actions (`.github/workflows/deploy.yml`) builds and lints on pull requests. A pull request runs `pulumi preview` only when AWS auth and the state-backend secrets exist. `pulumi up` runs on a push to `main`, or a manual run of `main`. That apply is not part of this scaffold's local checks.
 
-```bash
-npm install
-```
+The workflow expects:
 
-3.  Start the development server:
+| Name                       | Role                                                                                                  |
+| -------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `AWS_REGION`               | Existing secret. Region for credentials and the stack.                                                |
+| `AWS_ROLE_ARN`             | OIDC role to assume. Not created until the first apply. Preferred once `githubActionsRoleArn` exists. |
+| `AWS_ACCESS_KEY_ID`        | Existing secret. Used only when `AWS_ROLE_ARN` is unset.                                              |
+| `AWS_SECRET_ACCESS_KEY`    | Existing secret. Same fallback.                                                                       |
+| `PULUMI_STATE_BUCKET`      | Existing private bucket for Pulumi state. This stack does not create it.                              |
+| `PULUMI_CONFIG_PASSPHRASE` | Passphrase for the S3 state backend.                                                                  |
 
-```bash
-npm run dev
-```
-
-## 📦 Building for Production
-
-```bash
-npm run build
-```
-
-## 🌍 Project Structure
-
-```
-src/
-├── components/         # React components
-│   ├── Mars.tsx       # 3D Mars globe
-│   ├── Hero.tsx       # Hero section
-│   ├── Projects.tsx   # Projects grid
-│   ├── WorkHistory.tsx # Timeline component
-│   └── ...
-├── hooks/             # Custom React hooks
-├── pages/             # Page components
-└── App.tsx           # Main app component
-```
-
-## 🎨 Key Components
-
-### Mars Globe (Mars.tsx)
-
-- Custom shader implementation for realistic Mars surface
-- Dynamic lighting based on scroll and mouse position
-- Atmospheric glow effect
-
-### Work History Timeline
-
-- Interactive timeline with scroll-based animations
-- Company logos and descriptions
-- Responsive design for all screen sizes
-
-### Project Showcase
-
-- Grid layout of personal projects
-- Hover effects and animations
-- Links to live demos and repositories
-
-## 📱 Responsive Design
-
-The site is fully responsive and optimized for:
-
-- Desktop (1024px)
-- Tablet (768px - 1023px)
-- Mobile (< 768px)
-
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+No new long-lived AWS keys are part of this repo. The legacy `S3_BUCKET` and `CLOUDFRONT_DISTRIBUTION_ID` secrets are not used by the workflow anymore.

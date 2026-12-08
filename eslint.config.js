@@ -30,5 +30,11 @@ export default tseslint.config(
       // No export default
       'import/no-default-export': 'error',
     },
+  },
+  {
+    files: ['infra/**/*.ts', 'src/**/*.test.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
   }
 );

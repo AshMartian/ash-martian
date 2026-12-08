@@ -4,9 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "journal": "node scripts/build-journal.mjs",
+    "predev": "node scripts/build-journal.mjs",
+    "prebuild": "node scripts/build-journal.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "tsc --project ./tsconfig.json && prettier --log-level silent --write . && eslint",
+    "test": "node --experimental-strip-types --test scripts/build-journal.test.mjs scripts/workflow-guard.test.mjs src/lib/site.test.ts",
+    "infra:typecheck": "npm --prefix infra run typecheck",
     "preview": "vite preview"
   },
   "dependencies": {
