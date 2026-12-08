@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ashmartian.com/project-detail.schema.json",
+  "schemaVersion": 1,
+  "slug": "example-completed-build",
+  "title": "Example Completed Build",
+  "status": "completed",
+  "summary": "Placeholder completed project used to exercise the page template. It is example data, not a real Martian Merch build, and it has no verified parts or footage.",
+  "tags": ["example", "placeholder"],
+  "hero": null,
+  "license": "TBD (unverified)",
+  "firmware": null,
+  "example": true,
+  "updated": "2026-11-17",
+  "url": "/projects/example-completed-build",
+  "overview": "This page is example data in the shape of a finished project page. Nothing here was filmed, printed, or measured. There is no hero image because there is no approved photo or render.",
+  "bom": "Example only. No part on this list has been verified. Do not order from it.\n\n| Part     | Qty              | Spec             | Source           | Notes                                           |\n| -------- | ---------------- | ---------------- | ---------------- | ----------------------------------------------- |\n| Fastener | TBD (unverified) | TBD (unverified) | TBD (unverified) | Example row. Not a real part.                   |\n| IMU      | TBD (unverified) | TBD (unverified) | TBD (unverified) | Generic name until a journal confirms the part. |",
+  "remixPrompts": "These prompts are examples of the slot. They are not instructions for a real machine.\n\n## Swap the enclosure\n\nDesign a variant enclosure for the example completed build. Keep every fastener and electronic part as TBD (unverified). Label any picture as generated. Do not invent a part number, vendor, or dimension.\n\n## Change the mounting\n\nDesign a bench-mounted variant of the example completed build. The original mounting is TBD (unverified). Call out what you assumed, and mark those assumptions unverified.",
+  "printFiles": "No release STL, 3MF, or STEP is included. This folder is where the file list and print settings go after Ash approves a real release. Binaries belong in the private assets bucket.\n\n| File             | Material         | Layer height     | Infill           | Notes                         |\n| ---------------- | ---------------- | ---------------- | ---------------- | ----------------------------- |\n| TBD (unverified) | TBD (unverified) | TBD (unverified) | TBD (unverified) | Example row. No file shipped. |",
+  "agentEntry": "# Example Completed Build\n\nStatus: completed\nExample data: yes\n\nThis folder matches the `01_Build_Journal` project shape. It is not a real Martian Merch build. Do not treat any sentence in it as a claim about hardware Ash has made.\n\n- Public page fields: `project.md`\n- Bill of materials: `bom.md`\n- Remix prompts: `remix-prompts.md`\n- Release print files: `print-files/README.md` (no binaries)\n- Journal: `example-topic/Journal/`",
+  "journal": [
+    {
+      "filename": "2026-11-17_example-completed-build_example-topic_v01.md",
+      "date": "2026-11-17",
+      "title": "Example entry with no physical evidence",
+      "topic": "example-topic",
+      "evidence": "none",
+      "generated": false,
+      "unverified": "The whole entry. It is placeholder text.",
+      "body": "What changed: added the example completed project so the page template has a finished status to render.\n\nEvidence: none. There is no Drive file id, photo, or print behind this entry.\n\nUnverified: the whole entry.\n\nNext step: replace this project with a real build only after Ash approves that build."
+    },
+    {
+      "filename": "2026-11-17_example-completed-build_example-topic_v02.md",
+      "date": "2026-11-17",
+      "title": "Example generated-render label",
+      "topic": "example-topic",
+      "evidence": "none",
+      "generated": true,
+      "unverified": "Everything. There is no render file.",
+      "body": "What changed: nothing physical. This entry exists so the page labels generated material.\n\nEvidence: none. A generated render would be named here and labelled as generated. It would not count as proof of a physical build.\n\nUnverified: everything.\n\nNext step: when Ash approves a real render, file it under `04_Approved_Media` and cite its Drive file id."
+    }
+  ],
+  "agentMarkdown": "---\ntitle: Example Completed Build\nslug: example-completed-build\nstatus: completed\nexample: true\nlicense: TBD (unverified)\nupdated: 2026-11-17\nsource: content/journal/projects/example-completed-build\n---\n\n# Overview\n\nThis page is example data in the shape of a finished project page. Nothing here was filmed, printed, or measured. There is no hero image because there is no approved photo or render.\n\n# Bill of materials\n\nExample only. No part on this list has been verified. Do not order from it.\n\n| Part     | Qty              | Spec             | Source           | Notes                                           |\n| -------- | ---------------- | ---------------- | ---------------- | ----------------------------------------------- |\n| Fastener | TBD (unverified) | TBD (unverified) | TBD (unverified) | Example row. Not a real part.                   |\n| IMU      | TBD (unverified) | TBD (unverified) | TBD (unverified) | Generic name until a journal confirms the part. |\n\n# Print files\n\nNo release STL, 3MF, or STEP is included. This folder is where the file list and print settings go after Ash approves a real release. Binaries belong in the private assets bucket.\n\n| File             | Material         | Layer height     | Infill           | Notes                         |\n| ---------------- | ---------------- | ---------------- | ---------------- | ----------------------------- |\n| TBD (unverified) | TBD (unverified) | TBD (unverified) | TBD (unverified) | Example row. No file shipped. |\n\n# Firmware and source\n\nNone linked.\n\n# Remix prompts\n\nThese prompts are examples of the slot. They are not instructions for a real machine.\n\n## Swap the enclosure\n\nDesign a variant enclosure for the example completed build. Keep every fastener and electronic part as TBD (unverified). Label any picture as generated. Do not invent a part number, vendor, or dimension.\n\n## Change the mounting\n\nDesign a bench-mounted variant of the example completed build. The original mounting is TBD (unverified). Call out what you assumed, and mark those assumptions unverified.\n\n# Journal\n\n## 2026-11-17 Example entry with no physical evidence\n\n- Topic: example-topic\n- Evidence: none\n- Generated: no\n- Unverified: The whole entry. It is placeholder text.\n\nWhat changed: added the example completed project so the page template has a finished status to render.\n\nEvidence: none. There is no Drive file id, photo, or print behind this entry.\n\nUnverified: the whole entry.\n\nNext step: replace this project with a real build only after Ash approves that build.\n\n## 2026-11-17 Example generated-render label\n\n- Topic: example-topic\n- Evidence: none\n- Generated: yes. Not proof of a physical build.\n- Unverified: Everything. There is no render file.\n\nWhat changed: nothing physical. This entry exists so the page labels generated material.\n\nEvidence: none. A generated render would be named here and labelled as generated. It would not count as proof of a physical build.\n\nUnverified: everything.\n\nNext step: when Ash approves a real render, file it under `04_Approved_Media` and cite its Drive file id.\n"
+}

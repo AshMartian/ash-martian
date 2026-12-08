@@ -12,7 +12,14 @@ export function Header() {
         <a href="/" className="text-2xl font-bold">
           Ash Martian
         </a>
-        <div className="flex space-x-4">
+        <div className="flex items-center space-x-4">
+          <a
+            href="/projects"
+            className="text-sm font-semibold tracking-wide"
+            aria-current={window.location.pathname.startsWith('/projects') ? 'page' : undefined}
+          >
+            Builds
+          </a>
           <a href="https://x.com/1stMarsColonist" target="_blank" rel="noopener noreferrer">
             <IconBrandX className="w-6 h-6" />
           </a>

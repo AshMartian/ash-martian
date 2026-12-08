@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ashmartian.com/project-detail.schema.json",
+  "title": "Ash Martian project detail",
+  "description": "One build-journal project, generated beside the projects.json index.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "slug",
+    "title",
+    "status",
+    "summary",
+    "tags",
+    "hero",
+    "license",
+    "firmware",
+    "example",
+    "updated",
+    "url",
+    "overview",
+    "bom",
+    "remixPrompts",
+    "printFiles",
+    "agentEntry",
+    "agentMarkdown",
+    "journal"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string" },
+    "status": { "enum": ["completed", "wip"] },
+    "summary": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "hero": { "type": ["string", "null"] },
+    "license": { "type": "string" },
+    "firmware": { "type": ["string", "null"] },
+    "example": { "type": "boolean" },
+    "updated": { "type": "string" },
+    "url": { "type": "string" },
+    "overview": { "type": "string" },
+    "bom": { "type": "string" },
+    "remixPrompts": { "type": "string" },
+    "printFiles": { "type": "string" },
+    "agentEntry": { "type": "string" },
+    "agentMarkdown": { "type": "string" },
+    "journal": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "filename",
+          "date",
+          "title",
+          "topic",
+          "evidence",
+          "generated",
+          "unverified",
+          "body"
+        ],
+        "properties": {
+          "filename": { "type": "string" },
+          "date": { "type": "string" },
+          "title": { "type": "string" },
+          "topic": { "type": "string" },
+          "evidence": { "type": "string" },
+          "generated": { "type": "boolean" },
+          "unverified": { "type": "string" },
+          "body": { "type": "string" }
+        }
+      }
+    }
+  }
+}

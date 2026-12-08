@@ -1,0 +1,6 @@
+name: ash-martian
+runtime:
+  name: nodejs
+  options:
+    typescript: true
+description: Private S3 origins, CloudFront, and a small API for ashmartian.com. The Pulumi state bucket is not a resource in this stack.

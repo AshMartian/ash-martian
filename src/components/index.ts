@@ -1,4 +1,5 @@
 export * from './Header';
+export * from './BuildJournal';
 
 export * from './Hero';
 

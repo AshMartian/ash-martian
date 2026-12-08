@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ashmartian.com/projects.schema.json",
+  "schemaVersion": 1,
+  "generatedFrom": "content/journal/projects",
+  "projects": [
+    {
+      "slug": "example-completed-build",
+      "title": "Example Completed Build",
+      "status": "completed",
+      "summary": "Placeholder completed project used to exercise the page template. It is example data, not a real Martian Merch build, and it has no verified parts or footage.",
+      "tags": ["example", "placeholder"],
+      "hero": null,
+      "license": "TBD (unverified)",
+      "firmware": null,
+      "example": true,
+      "updated": "2026-11-17",
+      "url": "/projects/example-completed-build"
+    },
+    {
+      "slug": "example-wip-build",
+      "title": "Example Work In Progress",
+      "status": "wip",
+      "summary": "Placeholder work-in-progress project. The build is unfinished on purpose. No part, print, or measurement has been verified.",
+      "tags": ["example", "placeholder"],
+      "hero": null,
+      "license": "TBD (unverified)",
+      "firmware": null,
+      "example": true,
+      "updated": "2026-11-17",
+      "url": "/projects/example-wip-build"
+    }
+  ]
+}

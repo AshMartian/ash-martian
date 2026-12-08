@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ashmartian.com/project-detail.schema.json",
+  "schemaVersion": 1,
+  "slug": "example-wip-build",
+  "title": "Example Work In Progress",
+  "status": "wip",
+  "summary": "Placeholder work-in-progress project. The build is unfinished on purpose. No part, print, or measurement has been verified.",
+  "tags": ["example", "placeholder"],
+  "hero": null,
+  "license": "TBD (unverified)",
+  "firmware": null,
+  "example": true,
+  "updated": "2026-11-17",
+  "url": "/projects/example-wip-build",
+  "overview": "This page is example data in the shape of an unfinished project. The status stays work in progress until a real journal says otherwise. There is no firmware repository and no hero media.",
+  "bom": "Example only. The build is unfinished. Every cell below is unverified.\n\n| Part      | Qty              | Spec             | Source           | Notes                                          |\n| --------- | ---------------- | ---------------- | ---------------- | ---------------------------------------------- |\n| Servo     | TBD (unverified) | TBD (unverified) | TBD (unverified) | Generic name. Not a selected part.             |\n| LiPo cell | TBD (unverified) | TBD (unverified) | TBD (unverified) | Generic name. Capacity and source are unknown. |",
+  "remixPrompts": "These prompts are examples of the slot. The project they refer to is not real.\n\n## Leave a gap for the unfinished joint\n\nDesign a variant of the example work-in-progress build that leaves room for one joint. The joint hardware is TBD (unverified). Do not invent a part number. Label any picture as generated.\n\n## Slow the motion down\n\nWrite a variant prompt that asks for a slower motion profile. There is no firmware yet, so the prompt must say the source link is missing and must not invent timing numbers.",
+  "printFiles": "No release files. Work in progress does not get a print release in this example.\n\n| File             | Material         | Layer height     | Infill           | Notes                         |\n| ---------------- | ---------------- | ---------------- | ---------------- | ----------------------------- |\n| TBD (unverified) | TBD (unverified) | TBD (unverified) | TBD (unverified) | Example row. No file shipped. |",
+  "agentEntry": "# Example Work In Progress\n\nStatus: wip\nExample data: yes\n\nThis folder matches the `01_Build_Journal` project shape. It is not a real Martian Merch build, and the work is unfinished on purpose.\n\n- Public page fields: `project.md`\n- Bill of materials: `bom.md`\n- Remix prompts: `remix-prompts.md`\n- Release print files: `print-files/README.md` (no binaries)\n- Journal: `example-topic/Journal/`",
+  "journal": [
+    {
+      "filename": "2026-11-17_example-wip-build_example-topic_v01.md",
+      "date": "2026-11-17",
+      "title": "Example unfinished entry",
+      "topic": "example-topic",
+      "evidence": "none",
+      "generated": false,
+      "unverified": "The whole entry. It is placeholder text.",
+      "body": "What changed: added the example work-in-progress project so the page template can show an unfinished status.\n\nEvidence: none. There is no Drive file id, photo, print, or source commit.\n\nUnverified: the whole entry. Hardware names in the bill of materials are generic and unconfirmed.\n\nNext step: keep this page as a fixture, or replace it after Ash approves a real unfinished build."
+    }
+  ],
+  "agentMarkdown": "---\ntitle: Example Work In Progress\nslug: example-wip-build\nstatus: wip\nexample: true\nlicense: TBD (unverified)\nupdated: 2026-11-17\nsource: content/journal/projects/example-wip-build\n---\n\n# Overview\n\nThis page is example data in the shape of an unfinished project. The status stays work in progress until a real journal says otherwise. There is no firmware repository and no hero media.\n\n# Bill of materials\n\nExample only. The build is unfinished. Every cell below is unverified.\n\n| Part      | Qty              | Spec             | Source           | Notes                                          |\n| --------- | ---------------- | ---------------- | ---------------- | ---------------------------------------------- |\n| Servo     | TBD (unverified) | TBD (unverified) | TBD (unverified) | Generic name. Not a selected part.             |\n| LiPo cell | TBD (unverified) | TBD (unverified) | TBD (unverified) | Generic name. Capacity and source are unknown. |\n\n# Print files\n\nNo release files. Work in progress does not get a print release in this example.\n\n| File             | Material         | Layer height     | Infill           | Notes                         |\n| ---------------- | ---------------- | ---------------- | ---------------- | ----------------------------- |\n| TBD (unverified) | TBD (unverified) | TBD (unverified) | TBD (unverified) | Example row. No file shipped. |\n\n# Firmware and source\n\nNone linked.\n\n# Remix prompts\n\nThese prompts are examples of the slot. The project they refer to is not real.\n\n## Leave a gap for the unfinished joint\n\nDesign a variant of the example work-in-progress build that leaves room for one joint. The joint hardware is TBD (unverified). Do not invent a part number. Label any picture as generated.\n\n## Slow the motion down\n\nWrite a variant prompt that asks for a slower motion profile. There is no firmware yet, so the prompt must say the source link is missing and must not invent timing numbers.\n\n# Journal\n\n## 2026-11-17 Example unfinished entry\n\n- Topic: example-topic\n- Evidence: none\n- Generated: no\n- Unverified: The whole entry. It is placeholder text.\n\nWhat changed: added the example work-in-progress project so the page template can show an unfinished status.\n\nEvidence: none. There is no Drive file id, photo, print, or source commit.\n\nUnverified: the whole entry. Hardware names in the bill of materials are generic and unconfirmed.\n\nNext step: keep this page as a fixture, or replace it after Ash approves a real unfinished build.\n"
+}
