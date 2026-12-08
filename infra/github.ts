@@ -25,9 +25,13 @@ const oidcProvider = githubOidcProviderArn
 
 const stateBucketArn = `arn:aws:s3:::${stateBucketName}`;
 
+// Only a push or manual run of main may assume this role. Pull request
+// workflows run the branch's own TypeScript, so they must not receive it.
+const mainSubject = `repo:${githubRepo}:ref:refs/heads/main`;
+
 export const deployRole = new aws.iam.Role('github-actions-deploy', {
   path: '/ashmartian/',
-  description: 'GitHub Actions deploy role for AshMartian/ash-martian',
+  description: `GitHub Actions deploy role for ${githubRepo}, main only`,
   assumeRolePolicy: pulumi.jsonStringify({
     Version: '2012-10-17',
     Statement: [
@@ -38,12 +42,7 @@ export const deployRole = new aws.iam.Role('github-actions-deploy', {
         Condition: {
           StringEquals: {
             'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-          },
-          StringLike: {
-            'token.actions.githubusercontent.com:sub': [
-              `repo:${githubRepo}:ref:refs/heads/main`,
-              `repo:${githubRepo}:pull_request`,
-            ],
+            'token.actions.githubusercontent.com:sub': mainSubject,
           },
         },
       },
@@ -142,7 +141,7 @@ new aws.iam.RolePolicy('github-actions-deploy', {
         Resource: '*',
       },
       {
-        Sid: 'StackIam',
+        Sid: 'StackRoles',
         Effect: 'Allow',
         Action: [
           'iam:GetRole',
@@ -160,7 +159,22 @@ new aws.iam.RolePolicy('github-actions-deploy', {
           'iam:ListInstanceProfilesForRole',
           'iam:TagRole',
           'iam:UntagRole',
-          'iam:PassRole',
+        ],
+        Resource: pulumi.interpolate`arn:aws:iam::${identity.accountId}:role/ashmartian/*`,
+      },
+      {
+        Sid: 'PassRoleToLambda',
+        Effect: 'Allow',
+        Action: ['iam:PassRole'],
+        Resource: pulumi.interpolate`arn:aws:iam::${identity.accountId}:role/ashmartian/*`,
+        Condition: {
+          StringEquals: { 'iam:PassedToService': 'lambda.amazonaws.com' },
+        },
+      },
+      {
+        Sid: 'GithubOidcProvider',
+        Effect: 'Allow',
+        Action: [
           'iam:CreateOpenIdConnectProvider',
           'iam:DeleteOpenIdConnectProvider',
           'iam:GetOpenIdConnectProvider',

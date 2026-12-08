@@ -5,7 +5,7 @@ Pulumi (TypeScript) is the source of truth for ashmartian.com's AWS resources. T
 - a private site bucket and a private assets bucket (Block Public Access, encryption, no S3 website hosting)
 - a CloudFront distribution that reads those buckets with Origin Access Control
 - two small Lambdas behind an HTTP API: `GET /api/health` and `POST /api/uploads`
-- a GitHub Actions OIDC role whose ARN is the `githubActionsRoleArn` output
+- a GitHub Actions OIDC role whose ARN is the `githubActionsRoleArn` output. Only `main` can assume it. Pull requests are not trusted.
 
 Presigned uploads are deployed as a route and refuse to mint URLs while `enablePresign` is false.
 

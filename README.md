@@ -35,7 +35,7 @@ Pulumi lives in [`infra/`](infra/README.md). Typecheck it with:
 npm run infra:typecheck
 ```
 
-GitHub Actions (`.github/workflows/deploy.yml`) builds and lints on pull requests. A pull request runs `pulumi preview` only when AWS auth and the state-backend secrets exist. `pulumi up` runs on a push to `main`, or a manual run of `main`. That apply is not part of this scaffold's local checks.
+GitHub Actions (`.github/workflows/deploy.yml`) builds and lints on pull requests, and typechecks the Pulumi program without AWS credentials. The deploy role trusts `main` only. `pulumi up` runs on a push to `main`, or a manual run of `main`. That apply is not part of this scaffold's local checks. Cloud `pulumi preview` stays a local command.
 
 The workflow expects:
 

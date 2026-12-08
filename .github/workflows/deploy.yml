@@ -1,5 +1,6 @@
 # Build and lint on every pull request and on main.
-# Pull requests may run `pulumi preview` and must not apply.
+# Pull requests typecheck the Pulumi program only. They do not get AWS credentials:
+# the deploy role trusts main, and this workflow does not pass keys to a pull request.
 # A push to main, or a manual run of main, runs pulumi up and publishes the built site
 # to the stack's private bucket. Manual runs of any other branch do not apply.
 name: Site and infrastructure
@@ -46,101 +47,28 @@ jobs:
         run: npm run build
 
   preview:
-    name: Pulumi preview
+    name: Pulumi typecheck
     needs: verify
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      id-token: none
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Select AWS auth mode
-        id: auth
-        env:
-          AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        run: |
-          if [ -n "$AWS_ROLE_ARN" ]; then
-            echo "mode=oidc" >> "$GITHUB_OUTPUT"
-            echo "AWS auth: OIDC role assumption"
-          elif [ -n "$AWS_ACCESS_KEY_ID" ]; then
-            echo "mode=keys" >> "$GITHUB_OUTPUT"
-            echo "AWS auth: existing access key secret, because AWS_ROLE_ARN is not set yet"
-          else
-            echo "mode=none" >> "$GITHUB_OUTPUT"
-            echo "AWS auth: no credentials available"
-          fi
-
-      - name: Check Pulumi configuration
-        id: pulumi_config
-        env:
-          PULUMI_STATE_BUCKET: ${{ secrets.PULUMI_STATE_BUCKET }}
-          PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
-          AWS_REGION: ${{ secrets.AWS_REGION }}
-        run: |
-          missing=0
-          for name in PULUMI_STATE_BUCKET PULUMI_CONFIG_PASSPHRASE AWS_REGION; do
-            if [ -z "${!name}" ]; then
-              echo "$name is not set."
-              missing=1
-            fi
-          done
-          if [ "$missing" -eq 0 ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Skip infrastructure preview
-        if: steps.auth.outputs.mode == 'none' || steps.pulumi_config.outputs.ready != 'true'
-        run: echo "Skipping infrastructure preview until AWS auth and the state backend secrets are configured."
-
       - name: Setup Node.js
-        if: steps.auth.outputs.mode != 'none' && steps.pulumi_config.outputs.ready == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Install infrastructure dependencies
-        if: steps.auth.outputs.mode != 'none' && steps.pulumi_config.outputs.ready == 'true'
         working-directory: infra
         run: npm ci
 
-      - name: Install Pulumi CLI
-        if: steps.auth.outputs.mode != 'none' && steps.pulumi_config.outputs.ready == 'true'
-        uses: pulumi/setup-pulumi@v2
-
-      - name: Configure AWS credentials (OIDC)
-        if: steps.auth.outputs.mode == 'oidc' && steps.pulumi_config.outputs.ready == 'true'
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ secrets.AWS_REGION }}
-          role-session-name: ashmartian-${{ github.run_id }}
-
-      - name: Configure AWS credentials (existing access keys)
-        if: steps.auth.outputs.mode == 'keys' && steps.pulumi_config.outputs.ready == 'true'
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
-
-      - name: Infrastructure preview
-        if: steps.auth.outputs.mode != 'none' && steps.pulumi_config.outputs.ready == 'true'
-        working-directory: infra
-        env:
-          PULUMI_BACKEND_URL: s3://${{ secrets.PULUMI_STATE_BUCKET }}?region=${{ secrets.AWS_REGION }}&awssdk=v2
-          PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
-          PULUMI_STATE_BUCKET: ${{ secrets.PULUMI_STATE_BUCKET }}
-          AWS_REGION: ${{ secrets.AWS_REGION }}
-        run: |
-          unset PULUMI_ACCESS_TOKEN || true
-          pulumi login "$PULUMI_BACKEND_URL"
-          pulumi stack select prod --create --non-interactive
-          pulumi preview --stack prod --non-interactive --diff \
-            --config "ash-martian:stateBucket=${PULUMI_STATE_BUCKET}" \
-            --config "aws:region=${AWS_REGION}"
+      - name: Typecheck infrastructure
+        run: npm run infra:typecheck
 
   deploy:
     name: Pulumi up and publish site

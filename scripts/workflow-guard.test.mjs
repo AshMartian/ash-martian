@@ -15,16 +15,22 @@ test('pull requests do not apply infrastructure', () => {
   const previewJob = text.slice(previewStart, deployStart);
   const deployJob = text.slice(deployStart);
   assert.equal(previewJob.includes('pulumi up'), false);
+  assert.equal(previewJob.includes('pulumi preview'), false);
   assert.equal(previewJob.includes('pulumi destroy'), false);
+  assert.equal(previewJob.includes('secrets.AWS_ROLE_ARN'), false);
+  assert.equal(previewJob.includes('secrets.AWS_ACCESS_KEY_ID'), false);
+  assert.equal(previewJob.includes('secrets.AWS_SECRET_ACCESS_KEY'), false);
+  assert.equal(previewJob.includes('secrets.PULUMI_STATE_BUCKET'), false);
+  assert.match(previewJob, /id-token: none/);
   assert.equal(deployJob.includes('pulumi up'), true);
   assert.equal(deployJob.includes('pulumi destroy'), false);
   assert.match(deployJob, /refs\/heads\/main/);
-  assert.match(text, /secrets\.AWS_REGION/);
-  assert.match(text, /secrets\.AWS_ROLE_ARN/);
-  assert.match(text, /secrets\.AWS_ACCESS_KEY_ID/);
-  assert.match(text, /secrets\.AWS_SECRET_ACCESS_KEY/);
-  assert.match(text, /secrets\.PULUMI_STATE_BUCKET/);
-  assert.match(text, /secrets\.PULUMI_CONFIG_PASSPHRASE/);
+  assert.match(deployJob, /secrets\.AWS_REGION/);
+  assert.match(deployJob, /secrets\.AWS_ROLE_ARN/);
+  assert.match(deployJob, /secrets\.AWS_ACCESS_KEY_ID/);
+  assert.match(deployJob, /secrets\.AWS_SECRET_ACCESS_KEY/);
+  assert.match(deployJob, /secrets\.PULUMI_STATE_BUCKET/);
+  assert.match(deployJob, /secrets\.PULUMI_CONFIG_PASSPHRASE/);
 });
 
 test('the Pulumi program does not create the state bucket or a website endpoint', () => {
@@ -43,6 +49,8 @@ test('the Pulumi program does not create the state bucket or a website endpoint'
   assert.match(sources, /blockPublicAcls: true/);
   assert.match(sources, /OriginAccessControl/);
   assert.match(sources, /does not create the state bucket/i);
+  assert.match(sources, /ref:refs\/heads\/main/);
+  assert.equal(sources.includes(':pull_request'), false);
   const prod = fs.readFileSync(path.join(infraDir, 'Pulumi.prod.yaml'), 'utf8');
   assert.match(prod, /enablePresign: false/);
   assert.equal(prod.includes('stateBucket:'), false);
